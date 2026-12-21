@@ -1,0 +1,17 @@
+name = "edge-rate-limiter"
+main = "src/index.ts"
+compatibility_date = "2026-12-01"
+
+[vars]
+CAPACITY = "10"        # max burst per client
+REFILL_PER_SEC = "1"   # tokens added back per second
+ORIGIN_URL = ""        # API to protect, e.g. "https://api.example.com"
+ALLOWLIST = ""         # e.g. "ip:203.0.113.7,key:internal-service"
+
+[[durable_objects.bindings]]
+name = "LIMITER"
+class_name = "RateLimiter"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["RateLimiter"]
